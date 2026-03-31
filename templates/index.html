@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreamScope — Real-Time IoT Analytics</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>Stream<span>Scope</span></h1>
+  <div id="conn-status">
+    <div id="conn-dot"></div>
+    <span id="conn-label">Connecting…</span>
+    &nbsp;·&nbsp;
+    <span id="throughput">0 events/s</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- Machine status cards -->
+  <div class="machine-grid">
+
+    <div class="machine-card" id="card-machine_a">
+      <h3>Machine A</h3>
+      <div>
+        <span class="value">—</span><span class="unit">°C</span>
+      </div>
+      <div class="sensor-label">Temperature</div>
+      <span class="badge normal">normal</span>
+    </div>
+
+    <div class="machine-card" id="card-machine_b">
+      <h3>Machine B</h3>
+      <div>
+        <span class="value">—</span><span class="unit"> bar</span>
+      </div>
+      <div class="sensor-label">Pressure</div>
+      <span class="badge normal">normal</span>
+    </div>
+
+    <div class="machine-card" id="card-machine_c">
+      <h3>Machine C</h3>
+      <div>
+        <span class="value">—</span><span class="unit"> mm/s</span>
+      </div>
+      <div class="sensor-label">Vibration</div>
+      <span class="badge normal">normal</span>
+    </div>
+
+  </div>
+
+  <!-- Live charts -->
+  <div class="charts-grid">
+    <div class="chart-card">
+      <h3>Machine A — Temperature</h3>
+      <canvas id="chart-machine_a" height="90"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3>Machine B — Pressure</h3>
+      <canvas id="chart-machine_b" height="90"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3>Machine C — Vibration</h3>
+      <canvas id="chart-machine_c" height="90"></canvas>
+    </div>
+  </div>
+
+  <!-- Stats + Alerts -->
+  <div class="bottom-grid">
+
+    <div class="panel">
+      <h2>Rolling stats (session)</h2>
+      <table class="stats-table">
+        <thead>
+          <tr>
+            <th>Machine</th>
+            <th>Avg</th>
+            <th>Min</th>
+            <th>Max</th>
+            <th>Anomalies</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="stats-machine_a">
+            <td>Machine A</td><td>—</td><td>—</td><td>—</td><td>0</td>
+          </tr>
+          <tr id="stats-machine_b">
+            <td>Machine B</td><td>—</td><td>—</td><td>—</td><td>0</td>
+          </tr>
+          <tr id="stats-machine_c">
+            <td>Machine C</td><td>—</td><td>—</td><td>—</td><td>0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h2>Alert feed</h2>
+      <div class="alert-feed" id="alert-feed">
+        <div class="no-alerts">No alerts yet — all systems normal</div>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
